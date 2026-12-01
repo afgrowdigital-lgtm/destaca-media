@@ -11,6 +11,7 @@
 //              "sub": "Sites de apresentação e SEO local, feitos à medida do teu negócio.",
 //              "cta": "Fala connosco" }   (<em> = palavra a laranja)
 //   "sem_legendas": true              (se o bruto já vier legendado)
+//   "mudo": [[3.8, 4.3]]              (áudio duplicado: sem som e sem legenda nesse troço; ver duplicados.py)
 // Gera também <saida>-capa.jpg (frame do meio com legenda) para usar como capa do Reel.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -43,7 +44,11 @@ const FONTS = [700, 800, 900].map(w => face(`archivo/files/archivo-latin-${w}-no
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // ---------- legendas: agrupar palavras em blocos curtos ----------
-const words = (cfg.words || []).filter(w => w.s < dur);
+// "mudo": [[inicio, fim], ...] — áudio duplicado: nesses intervalos o som fica a zero e não há legenda
+// (as palavras que lá caem são retiradas). Ver tools/video/duplicados.py.
+const mudo = (cfg.mudo || []).map(([a, b]) => [+a, +b]).filter(([a, b]) => b > a);
+const emMudo = (w) => mudo.some(([a, b]) => (w.s + w.e) / 2 >= a && (w.s + w.e) / 2 <= b);
+const words = (cfg.words || []).filter(w => w.s < dur && !emMudo(w));
 const chunks = [];
 let cur = [];
 for (const w of words) {
@@ -60,7 +65,9 @@ const lastWord = words[words.length - 1];
 const states = [];
 chunks.forEach((c, ci) => {
   const next = chunks[ci + 1];
-  const end = Math.min(next ? next[0].s : dur, c[c.length - 1].e + 0.6, dur);
+  const lastE = c[c.length - 1].e;
+  const nextMudo = Math.min(...mudo.map(([a]) => a).filter(a => a >= lastE - 0.05), Infinity);
+  const end = Math.min(next ? next[0].s : dur, lastE + 0.6, dur, nextMudo);
   c.forEach((w, wi) => {
     const s = wi === 0 ? c[0].s : w.s;
     const e = wi + 1 < c.length ? c[wi + 1].s : end;
@@ -178,7 +185,7 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
     `[1:v]fps=${FPS},format=rgba,setpts=PTS-STARTPTS[cap];` +
     `[v0][cap]overlay=0:0:shortest=0:eof_action=pass,format=yuv420p[vm];` +
     `[2:v]${norm},format=yuv420p[vo];` +
-    `[0:a]atrim=0:${dur},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st=${Math.max(0, dur - 0.25)}:d=0.25[am];` +
+    `[0:a]atrim=0:${dur},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,${mudo.map(([a, b]) => `volume=enable='between(t,${a},${b})':volume=0,`).join('')}afade=t=out:st=${Math.max(0, dur - 0.25)}:d=0.25[am];` +
     `[vm][am][vo][3:a]concat=n=2:v=1:a=1[v][a]`,
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-profile:v', 'high',
     '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
