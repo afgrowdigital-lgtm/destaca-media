@@ -37,3 +37,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-11-28 | vídeo | mito-so-cinco-estrelas | publicado
 - 2026-11-29 | cta suave | O teu negócio merece uma página à tua medida. Manda SITE por mensagem | publicado
 - 2026-11-30 | vídeo | pergunta-pesquisaste-o-teu-negocio | publicado
+- 2026-12-01 | mito ou verdade | "Só preciso de site se vender online" → Mito: antes de ligar, o cliente pesquisa-te (serviços, zona e contacto) | publicado
