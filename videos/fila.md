@@ -47,7 +47,7 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - dica-link-whatsapp | story | 11.0 s | 2026-11-14 | publicado 2026-11-25
 - mito-so-cinco-estrelas | story | 11.1 s | 2026-11-14 | publicado 2026-11-28
 - pergunta-pesquisaste-o-teu-negocio | story | 12.0 s | 2026-11-14 | publicado 2026-11-30
-- erro-dois-perfis-google | story | 11.6 s | 2026-11-14 | por publicar
+- erro-dois-perfis-google | story | 11.6 s | 2026-11-14 | publicado 2026-12-02
 - ganha-quem-explica-melhor | story | 11.5 s | 2026-11-14 | por publicar
 - ia-vs-experiencia | reel | 22.1 s | 2026-11-25 | por publicar
 - o-que-e-seo | reel | 14.5 s | 2026-12-01 | por publicar
