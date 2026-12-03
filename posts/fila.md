@@ -16,7 +16,7 @@ Formato: `slug | tipo | adicionado | estado`
 - boca-a-boca-acaba-no-google | carrossel | 2026-11-04 | publicado 2026-11-19
 - descricao-do-perfil-google | carrossel | 2026-11-04 | publicado 2026-11-25
 - perguntas-que-o-site-deve-responder | carrossel | 2026-11-04 | publicado 2026-12-01
-- mitos-de-seo | carrossel | 2026-11-04 | por publicar
+- mitos-de-seo | carrossel | 2026-11-04 | publicado 2026-12-03
 - fotos-que-vendem | carrossel | 2026-11-04 | por publicar
 - frases-para-trocar-no-site | carrossel | 2026-11-04 | por publicar
 - sinais-de-confianca | carrossel | 2026-11-04 | por publicar
