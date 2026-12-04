@@ -48,7 +48,7 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - mito-so-cinco-estrelas | story | 11.1 s | 2026-11-14 | publicado 2026-11-28
 - pergunta-pesquisaste-o-teu-negocio | story | 12.0 s | 2026-11-14 | publicado 2026-11-30
 - erro-dois-perfis-google | story | 11.6 s | 2026-11-14 | publicado 2026-12-02
-- ganha-quem-explica-melhor | story | 11.5 s | 2026-11-14 | por publicar
+- ganha-quem-explica-melhor | story | 11.5 s | 2026-11-14 | publicado 2026-12-04
 - ia-vs-experiencia | reel | 22.1 s | 2026-11-25 | por publicar
 - o-que-e-seo | reel | 14.5 s | 2026-12-01 | por publicar
 - anuncios-vs-seo | reel | 16.1 s | 2026-12-01 | por publicar
