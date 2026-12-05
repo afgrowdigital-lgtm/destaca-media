@@ -41,3 +41,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-02 | vídeo | erro-dois-perfis-google | publicado
 - 2026-12-03 | erro comum | Encher o nome do Perfil Google de palavras-chave: usa o nome real (o serviço vai na categoria e na descrição) | publicado
 - 2026-12-04 | vídeo | ganha-quem-explica-melhor | publicado
+- 2026-12-05 | frase da destaca | O teu site é a primeira conversa com um cliente novo (antes de te ligar, já te está a ouvir) | publicado
