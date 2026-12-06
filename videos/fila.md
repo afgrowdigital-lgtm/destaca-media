@@ -55,7 +55,7 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - como-o-google-le-o-site | reel | 16.8 s | 2026-12-01 | por publicar
 - seo-vs-geo | reel | 16.5 s | 2026-12-01 | por publicar
 - o-que-e-geo | reel | 16.2 s | 2026-12-01 | por publicar
-- dica-perguntas-frequentes | story | 12.1 s | 2026-12-01 | por publicar
+- dica-perguntas-frequentes | story | 12.1 s | 2026-12-01 | publicado 2026-12-06
 - pergunta-chatgpt-recomenda | story | 11.0 s | 2026-12-01 | por publicar
 - mito-seo-so-lojas-online | story | 12.0 s | 2026-12-01 | por publicar
 - erro-site-sem-texto | story | 11.8 s | 2026-12-01 | por publicar
