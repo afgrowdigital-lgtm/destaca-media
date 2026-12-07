@@ -43,3 +43,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-04 | vídeo | ganha-quem-explica-melhor | publicado
 - 2026-12-05 | frase da destaca | O teu site é a primeira conversa com um cliente novo (antes de te ligar, já te está a ouvir) | publicado
 - 2026-12-06 | vídeo | dica-perguntas-frequentes | publicado
+- 2026-12-07 | dica do dia | Escreve a descrição do Perfil Google: o que fazes, onde e para quem | publicado
