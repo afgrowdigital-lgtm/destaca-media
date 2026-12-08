@@ -21,3 +21,4 @@ Regra de alternância: num horário de feed, se a última linha for `carrossel` 
 - 2026-12-01 | carrossel | posts/perguntas-que-o-site-deve-responder
 - 2026-12-02 | reel | videos/pede-avaliacoes
 - 2026-12-03 | carrossel | posts/mitos-de-seo
+- 2026-12-08 | reel | videos/formulario-tres-campos
