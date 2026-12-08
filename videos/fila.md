@@ -56,7 +56,7 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - seo-vs-geo | reel | 16.5 s | 2026-12-01 | por publicar
 - o-que-e-geo | reel | 16.2 s | 2026-12-01 | por publicar
 - dica-perguntas-frequentes | story | 12.1 s | 2026-12-01 | publicado 2026-12-06
-- pergunta-chatgpt-recomenda | story | 11.0 s | 2026-12-01 | por publicar
+- pergunta-chatgpt-recomenda | story | 11.0 s | 2026-12-01 | publicado 2026-12-08
 - mito-seo-so-lojas-online | story | 12.0 s | 2026-12-01 | por publicar
 - erro-site-sem-texto | story | 11.8 s | 2026-12-01 | por publicar
 - clientes-nao-caem-do-ceu | story | 11.1 s | 2026-12-01 | por publicar
