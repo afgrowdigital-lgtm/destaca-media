@@ -17,7 +17,7 @@ Formato: `slug | tipo | adicionado | estado`
 - descricao-do-perfil-google | carrossel | 2026-11-04 | publicado 2026-11-25
 - perguntas-que-o-site-deve-responder | carrossel | 2026-11-04 | publicado 2026-12-01
 - mitos-de-seo | carrossel | 2026-11-04 | publicado 2026-12-03
-- fotos-que-vendem | carrossel | 2026-11-04 | por publicar
+- fotos-que-vendem | carrossel | 2026-11-04 | publicado 2026-12-09
 - frases-para-trocar-no-site | carrossel | 2026-11-04 | por publicar
 - sinais-de-confianca | carrossel | 2026-11-04 | por publicar
 - descobrir-palavras-chave-locais | carrossel | 2026-11-04 | por publicar
