@@ -27,7 +27,7 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - site-que-diz-o-essencial | story | 9.8 s | 2026-10-30 | publicado 2026-11-13
 - pede-avaliacoes | reel | 21.1 s | 2026-11-01 | publicado 2026-12-02
 - formulario-tres-campos | reel | 21.9 s | 2026-11-01 | publicado 2026-12-08
-- google-nao-e-so-para-grandes | reel | 22.1 s | 2026-11-01 | por publicar
+- google-nao-e-so-para-grandes | reel | 22.1 s | 2026-11-01 | publicado 2026-12-10
 - preco-a-partir-de | reel | 20.5 s | 2026-11-01 | por publicar
 - antes-depois-diz-o-que-fazes | reel | 21.7 s | 2026-11-01 | por publicar
 - dica-categoria-principal | story | 11.3 s | 2026-11-01 | publicado 2026-11-15
