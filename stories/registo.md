@@ -46,3 +46,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-07 | dica do dia | Escreve a descrição do Perfil Google: o que fazes, onde e para quem | publicado
 - 2026-12-08 | vídeo | pergunta-chatgpt-recomenda | publicado
 - 2026-12-09 | pergunta | Sabes quantas pessoas viram o teu Perfil Google este mês? (as estatísticas estão no painel do Perfil) | publicado
+- 2026-12-10 | vídeo | mito-seo-so-lojas-online | publicado
