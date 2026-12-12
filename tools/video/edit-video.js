@@ -11,6 +11,9 @@
 //              "sub": "Sites de apresentação e SEO local, feitos à medida do teu negócio.",
 //              "cta": "Fala connosco" }   (<em> = palavra a laranja)
 //   "sem_legendas": true              (se o bruto já vier legendado)
+//   "parceiro": "@handle"             (vídeo de parceria: selo no topo + crédito no final)
+//   "parceiro_ate": 6                 (o selo só aparece até este segundo; omissão = vídeo todo)
+//   "fundo_legenda": true             (faixa escura atrás das legendas, para vídeos muito claros)
 //   "mudo": [[3.8, 4.3]]              (áudio duplicado: sem som e sem legenda nesse troço; ver duplicados.py)
 // Gera também <saida>-capa.jpg (frame do meio com legenda) para usar como capa do Reel.
 const { chromium } = require('playwright');
@@ -86,13 +89,23 @@ const LOGO_SVG = (s) => `<svg viewBox="0 0 844 845" width="${s}" height="${s}"><
 const lg = cfg.logo === false ? null : Object.assign({ x: 910, y: 1768, tam: 128 }, cfg.logo || {});
 const logoHtml = lg ? `<div style="position:absolute;left:${lg.x - lg.tam / 2}px;top:${lg.y - lg.tam / 2}px;width:${lg.tam}px;height:${lg.tam}px;line-height:0;box-shadow:0 4px 18px rgba(5,15,22,.35)">${LOGO_SVG(lg.tam)}</div>` : '';
 
+// "parceiro": "@handle" — vídeos de parceria: selo no topo durante todo o vídeo e linha de crédito no final.
+const SCISSORS = (s, c) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4M14.5 12h0"/></svg>`;
+const parc = cfg.parceiro ? esc(cfg.parceiro) : null;
+const parcBadge = parc ? `<div style="position:absolute;left:50%;top:270px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:rgba(5,15,22,.86);padding:16px 30px 16px 16px;white-space:nowrap">
+ <div style="width:64px;height:64px;background:#FF7A1F;display:flex;align-items:center;justify-content:center">${SCISSORS(40, '#050F16')}</div>
+ <div style="font-family:Archivo;line-height:1"><div style="font-weight:800;font-size:22px;letter-spacing:.24em;color:#FF7A1F">PARCERIA DESTACA</div>
+ <div style="font-weight:800;font-size:40px;color:#FFF4EA;margin-top:8px;letter-spacing:-.01em">${parc}</div></div></div>` : '';
+
 const capPage = (inner) => `<html><head><style>${FONTS}
 body{margin:0;width:${W}px;height:${H}px;background:transparent}
 .cap{position:absolute;left:90px;right:90px;top:1240px;transform:translateY(-50%);text-align:center;
 font-family:Archivo;font-weight:900;font-size:84px;line-height:1.14;letter-spacing:-0.02em;color:#FFF4EA;
 text-shadow:0 3px 6px rgba(5,15,22,.55),0 6px 28px rgba(5,15,22,.55)}
 .on{color:#FF7A1F}.box{background:#FF7A1F;color:#050F16;padding:0 14px;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-</style></head><body>${inner ? `<div class="cap">${inner}</div>` : ''}${logoHtml}</body></html>`;
+${cfg.fundo_legenda ? '.cap span.bg{background:rgba(5,15,22,.62);padding:2px 18px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none}' : ''}
+</style></head><body>${inner ? `<div class="cap">${cfg.fundo_legenda ? `<span class="bg">${inner}</span>` : inner}</div>` : ''}${logoHtml}</body></html>`;
+const badgePage = () => `<html><head><style>${FONTS}body{margin:0;width:${W}px;height:${H}px;background:transparent}</style></head><body>${parcBadge}</body></html>`;
 
 const outroPage = () => `<html><head><style>${FONTS}
 *{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#050F16;overflow:hidden;position:relative;font-family:Inter;color:#FFF4EA}
@@ -119,6 +132,7 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
  <p class="a">${esc(outro.sub)}</p>
  <div class="a cta">${esc(outro.cta)} →</div>
  <div class="a hd"><b>@destacasite</b> · destaca.site</div>
+ ${parc ? `<div class="a hd" style="animation-delay:.98s;display:flex;align-items:center;gap:14px;color:#C3CBD0">${SCISSORS(38, '#FF7A1F')}<span>Em parceria com <b style="color:#FFF4EA">${parc}</b></span></div>` : ''}
 </div>
 <div class="wipe"></div></body></html>`;
 
@@ -137,6 +151,7 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
     return f;
   };
   const blank = await shot(capPage(''), 'blank.png');
+  const badgePng = parc ? await shot(badgePage(), 'badge.png') : null;
   if (cfg.so_logo) await browser.close();
   const norm = `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},setsar=1`;
   // Modo "so_logo": o vídeo já vem editado (legendas + final). Só põe o logo por cima da marca
@@ -180,10 +195,13 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
   ff(['-i', src, '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'caps.txt'),
     '-framerate', String(FPS), '-i', path.join(tmp, 'o%03d.png'),
     '-f', 'lavfi', '-t', String(OUTRO), '-i', 'anullsrc=r=48000:cl=stereo',
+    ...(badgePng ? ['-i', badgePng] : []),
     '-filter_complex',
     `[0:v]trim=0:${dur},setpts=PTS-STARTPTS,${norm}[v0];` +
     `[1:v]fps=${FPS},format=rgba,setpts=PTS-STARTPTS[cap];` +
-    `[v0][cap]overlay=0:0:shortest=0:eof_action=pass,format=yuv420p[vm];` +
+    (badgePng
+      ? `[v0][cap]overlay=0:0:shortest=0:eof_action=pass[vc];[4:v]format=rgba[bdg];[vc][bdg]overlay=0:0:enable='lt(t,${cfg.parceiro_ate || dur})',format=yuv420p[vm];`
+      : `[v0][cap]overlay=0:0:shortest=0:eof_action=pass,format=yuv420p[vm];`) +
     `[2:v]${norm},format=yuv420p[vo];` +
     `[0:a]atrim=0:${dur},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,${mudo.map(([a, b]) => `volume=enable='between(t,${a},${b})':volume=0,`).join('')}afade=t=out:st=${Math.max(0, dur - 0.25)}:d=0.25[am];` +
     `[vm][am][vo][3:a]concat=n=2:v=1:a=1[v][a]`,
