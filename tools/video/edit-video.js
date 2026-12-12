@@ -154,14 +154,22 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
   const badgePng = parc ? await shot(badgePage(), 'badge.png') : null;
   if (cfg.so_logo) await browser.close();
   const norm = `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},setsar=1`;
+  // Vídeos HDR (iPhone: HLG/PQ, BT.2020, 10 bits) → converter para SDR BT.709 antes de tudo.
+  // Sem isto ficam "lavados"/sobre-expostos porque o resultado de 8 bits herdava a etiqueta HDR.
+  const trc = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer',
+    '-of', 'csv=p=0', src]).toString().trim();
+  const hdr = /arib-std-b67|smpte2084/.test(trc);
+  const tonemap = hdr ? 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,' : '';
+  const srcNorm = tonemap + norm;
+  const tags = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
   // Modo "so_logo": o vídeo já vem editado (legendas + final). Só põe o logo por cima da marca
   // do Gemini até "logo_ate" segundos (omissão: vídeo todo) e mantém o resto.
   if (cfg.so_logo) {
     const ate = cfg.logo_ate || rawDur;
     ff(['-i', src, '-i', blank, '-filter_complex',
-      `[0:v]${norm}[b];[b][1:v]overlay=0:0:enable='lt(t,${ate})',format=yuv420p[v]`,
+      `[0:v]${srcNorm}[b];[b][1:v]overlay=0:0:enable='lt(t,${ate})',format=yuv420p[v]`,
       '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-profile:v', 'high',
-      '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
+      ...tags, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
     const capa = out.replace(/\.mp4$/, '') + '-capa.jpg';
     ff(['-ss', String((rawDur * 0.4).toFixed(2)), '-i', out, '-frames:v', '1', '-q:v', '3', capa]);
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -197,7 +205,7 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
     '-f', 'lavfi', '-t', String(OUTRO), '-i', 'anullsrc=r=48000:cl=stereo',
     ...(badgePng ? ['-i', badgePng] : []),
     '-filter_complex',
-    `[0:v]trim=0:${dur},setpts=PTS-STARTPTS,${norm}[v0];` +
+    `[0:v]trim=0:${dur},setpts=PTS-STARTPTS,${srcNorm}[v0];` +
     `[1:v]fps=${FPS},format=rgba,setpts=PTS-STARTPTS[cap];` +
     (badgePng
       ? `[v0][cap]overlay=0:0:shortest=0:eof_action=pass[vc];[4:v]format=rgba[bdg];[vc][bdg]overlay=0:0:enable='lt(t,${cfg.parceiro_ate || dur})',format=yuv420p[vm];`
@@ -206,7 +214,7 @@ p{margin:44px 0 0;font-size:40px;line-height:1.4;color:#C3CBD0;max-width:800px;a
     `[0:a]atrim=0:${dur},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,${mudo.map(([a, b]) => `volume=enable='between(t,${a},${b})':volume=0,`).join('')}afade=t=out:st=${Math.max(0, dur - 0.25)}:d=0.25[am];` +
     `[vm][am][vo][3:a]concat=n=2:v=1:a=1[v][a]`,
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-profile:v', 'high',
-    '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
+    '-pix_fmt', 'yuv420p', '-r', String(FPS), ...tags, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
 
   // 4) capa (frame com legenda a ~40% do vídeo)
   const capa = out.replace(/\.mp4$/, '') + '-capa.jpg';
