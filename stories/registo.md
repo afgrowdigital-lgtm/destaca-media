@@ -49,3 +49,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-10 | vídeo | mito-seo-so-lojas-online | publicado
 - 2026-12-11 | antes → depois | Texto "Sobre nós": "Somos uma empresa jovem e dinâmica" → "Sou o Rui, canalizador há 12 anos em Setúbal." (as pessoas confiam em pessoas) | publicado
 - 2026-12-12 | vídeo | erro-site-sem-texto | publicado
+- 2026-12-13 | cta suave | Ainda não tens site? Fazemos isso contigo. Manda SITE por mensagem | publicado
