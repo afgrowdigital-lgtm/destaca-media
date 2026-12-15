@@ -51,3 +51,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-12 | vídeo | erro-site-sem-texto | publicado
 - 2026-12-13 | cta suave | Ainda não tens site? Fazemos isso contigo. Manda SITE por mensagem | publicado
 - 2026-12-14 | vídeo | clientes-nao-caem-do-ceu | publicado
+- 2026-12-15 | mito ou verdade | "O Google mostra primeiro quem está mais perto" → Em parte: distância, relevância e destaque do perfil contam | publicado
