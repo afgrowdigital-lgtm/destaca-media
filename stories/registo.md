@@ -53,3 +53,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-14 | vídeo | clientes-nao-caem-do-ceu | publicado
 - 2026-12-15 | mito ou verdade | "O Google mostra primeiro quem está mais perto" → Em parte: distância, relevância e destaque do perfil contam | publicado
 - 2026-12-16 | pergunta | As fotos do teu Perfil Google mostram o negócio como é hoje? (fotos reais e recentes dão confiança) | publicado
+- 2026-12-17 | erro comum | Site marcado como "não seguro": ativa o HTTPS (o cadeado), senão o navegador avisa e o cliente sai | publicado
