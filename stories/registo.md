@@ -56,3 +56,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-17 | erro comum | Site marcado como "não seguro": ativa o HTTPS (o cadeado), senão o navegador avisa e o cliente sai | publicado
 - 2026-12-18 | antes → depois | Email do site: "ana.flores91@hotmail.com" → "ana@floresdaana.pt" (email com o teu domínio passa confiança) | publicado
 - 2026-12-19 | frase da destaca | Pequeno negócio não quer dizer pequena presença online (um site simples e um Perfil Google cuidado já te põem no mapa) | publicado
+- 2026-12-20 | cta suave | Em 2027, quem te procura no Google encontra-te? Manda SITE por mensagem | publicado
