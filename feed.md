@@ -27,3 +27,4 @@ Regra de alternância: num horário de feed, se a última linha for `carrossel` 
 - 2026-12-15 | carrossel | posts/frases-para-trocar-no-site
 - 2026-12-16 | reel | videos/parceria-videira-conheces-a-destaca
 - 2026-12-17 | carrossel | posts/sinais-de-confianca
+- 2026-12-22 | reel | videos/parceria-videira-a-minha-escolha
