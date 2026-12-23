@@ -20,7 +20,7 @@ Formato: `slug | tipo | adicionado | estado`
 - fotos-que-vendem | carrossel | 2026-11-04 | publicado 2026-12-09
 - frases-para-trocar-no-site | carrossel | 2026-11-04 | publicado 2026-12-15
 - sinais-de-confianca | carrossel | 2026-11-04 | publicado 2026-12-17
-- descobrir-palavras-chave-locais | carrossel | 2026-11-04 | por publicar
+- descobrir-palavras-chave-locais | carrossel | 2026-11-04 | publicado 2026-12-23
 - antes-depois-pagina-de-oficina | carrossel | 2026-11-04 | por publicar
 - menos-opcoes-mais-pedidos | carrossel | 2026-11-04 | por publicar
 - lancaste-o-site-verificacoes | carrossel | 2026-11-04 | por publicar
