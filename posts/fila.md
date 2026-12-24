@@ -10,6 +10,8 @@ Ao publicar, troca o estado para `publicado AAAA-MM-DD` (apagando o resto) e acr
 
 Formato: `slug | tipo | adicionado | estado`
 
+- natal-2026 | carrossel (5 slides) | 2026-12-24 | agendado para 2026-12-25 às 11:17 (tarefa própria — os agendamentos de feed não lhe tocam)
+- ano-novo-2027 | carrossel (5 slides) | 2026-12-24 | agendado para 2026-12-31 às 16:47 (tarefa própria — os agendamentos de feed não lhe tocam)
 - bf-desconto-nao-e-estrategia | carrossel | 2026-11-04 | publicado 2026-11-05
 - bf-negocio-local-ganha-as-grandes | carrossel | 2026-11-04 | publicado 2026-11-11
 - bf-erros-que-perdem-vendas | carrossel | 2026-11-04 | publicado 2026-11-17
