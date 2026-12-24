@@ -60,3 +60,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-21 | dica do dia | Põe o link do site na bio do Instagram e no Perfil Google (quem te encontra num lado chega ao resto num toque) | publicado
 - 2026-12-22 | mito ou verdade | "Comprar avaliações faz-te subir no Google" → Mito: o Google apaga as falsas e pode penalizar o perfil | publicado
 - 2026-12-23 | pergunta | O domínio do teu site está em teu nome? (se está em nome de quem o fez, o site não é bem teu) | publicado
+- 2026-12-24 | erro comum | Pop-up a tapar o site mal abre: no telemóvel o cliente fecha e sai (deixa o conteúdo à vista) | publicado
