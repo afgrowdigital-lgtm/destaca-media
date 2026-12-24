@@ -62,5 +62,5 @@ Formato: `slug | tipo | duração | adicionado | estado`
 - clientes-nao-caem-do-ceu | story | 11.1 s | 2026-12-01 | publicado 2026-12-14
 - parceria-videira-conheces-a-destaca | reel | 42.9 s | 2026-12-12 | publicado 2026-12-16
 - parceria-videira-a-minha-escolha | reel | 57.8 s | 2026-12-12 | publicado 2026-12-22
-- parceria-videira-resultado | reel | 68.5 s | 2026-12-12 | por publicar · prioridade até 2027-02-28
+- parceria-videira-resultado | reel | 68.5 s | 2026-12-12 | publicado 2026-12-24
 - parceria-videira-venha-para-a-destaca | reel | 50.2 s | 2026-12-12 | por publicar · prioridade até 2027-02-28
