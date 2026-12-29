@@ -31,3 +31,4 @@ Regra de alternância: num horário de feed, se a última linha for `carrossel` 
 - 2026-12-23 | carrossel | posts/descobrir-palavras-chave-locais
 - 2026-12-24 | reel | videos/parceria-videira-resultado
 - 2026-12-25 | carrossel | posts/natal-2026
+- 2026-12-29 | reel | videos/parceria-videira-venha-para-a-destaca
