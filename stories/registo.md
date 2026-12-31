@@ -67,3 +67,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-28 | dica do dia | Testa no telemóvel todos os botões do teu site (um botão partido é um cliente perdido) | publicado
 - 2026-12-29 | mito ou verdade | "O SEO dá resultados numa semana" → Mito: leva meses, mas o que ganhas fica a trabalhar por ti | publicado
 - 2026-12-30 | pergunta | Se o teu site desaparecesse amanhã, algum cliente dava pela falta? (o site tem de trazer contactos, não só existir) | publicado
+- 2026-12-31 | erro comum | Telefone numa imagem: no telemóvel ninguém lhe consegue tocar (escreve-o em texto, com link para ligar) | publicado
