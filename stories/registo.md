@@ -69,3 +69,4 @@ Antes de criar um story novo, lê este ficheiro e não repitas a mensagem princi
 - 2026-12-30 | pergunta | Se o teu site desaparecesse amanhã, algum cliente dava pela falta? (o site tem de trazer contactos, não só existir) | publicado
 - 2026-12-31 | erro comum | Telefone numa imagem: no telemóvel ninguém lhe consegue tocar (escreve-o em texto, com link para ligar) | publicado
 - 2027-01-01 | antes → depois | Descrição no Google (meta descrição do site): "Bem-vindo ao nosso site." → "Reparo telemóveis em Leiria. Pronto no mesmo dia." (diz o que fazes e onde) | publicado
+- 2027-01-02 | frase da destaca | Aparecer no Google não é sorte. É preparação. (o cliente procura hoje; o trabalho tem de estar feito antes) | publicado
